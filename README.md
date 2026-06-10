@@ -44,7 +44,6 @@ formulas.
     ├── binary_search_variants.c/.h        Library
     ├── test_binary_search.c               Correctness tests
     ├── perf_binary_search.c               Microbenchmark driver
-    ├── perf_1M_C.out                      Reference results (paper Table 4)
     └── Makefile                           `make`, `make run-test`, `make run-perf`
 ```
 
@@ -105,8 +104,8 @@ make run-perf   # runs the microbenchmark, writes perf.out
 make clean      # removes *.o and *.x
 ```
 
-The reference run with `N = 1,000,000` array size and `1,000,000` queries used
-for Table 4 of the paper is preserved as `perf_1M_C.out`.
+The default benchmark uses `N = 1,000,000` array size and `1,000,000` queries
+— the same configuration used for Table 4 of the paper.
 
 ## How to Verify the Dafny Proofs
 
