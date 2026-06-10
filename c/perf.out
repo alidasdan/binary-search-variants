@@ -1,0 +1,132 @@
+========================================================================
+  BINARY SEARCH VARIANTS -- PERFORMANCE BENCHMARKS (C Implementation)
+  Array size: 1000000
+========================================================================
+
+========================================================================
+  ALL FOUND -- Unique keys
+  Array size: 1000000  |  Searches: 1000000
+========================================================================
+  Variant                            Total (s)   us/search    Mops/s
+  --------------------------------  ----------  ----------  --------
+  bsearch1  [l,r) 3-way                 0.2359       0.236     4.240
+  bsearch2  [l,r] 3-way                 0.2227       0.223     4.491
+  bsearch3  leftmost                    0.2377       0.238     4.207
+  bsearch4  rightmost                   0.2304       0.230     4.340
+  bsearch5  Bottenbruch                 0.2412       0.241     4.146
+  bisect_left                           0.2255       0.225     4.435
+  bisect_right                          0.2238       0.224     4.469
+  bsearch_bsd                           0.2082       0.208     4.804
+  bsearch_gcc                           0.2217       0.222     4.511
+  bsearch_java                          0.2386       0.239     4.191
+  bsearch_cplusplus                     0.2112       0.211     4.734
+  ultimate V1  self-contained           0.2353       0.235     4.249
+  ultimate V2  compositional            0.3985       0.398     2.510
+  ultimate V3  count-based              0.2045       0.204     4.890
+
+  Fastest: ultimate V3  count-based  (0.204 us/search)
+  Slowest: ultimate V2  compositional  (0.398 us/search)
+  Ratio:   1.95x
+
+========================================================================
+  ALL FOUND -- With duplicates
+  Array size: 1000000  |  Searches: 1000000
+========================================================================
+  Variant                            Total (s)   us/search    Mops/s
+  --------------------------------  ----------  ----------  --------
+  bsearch1  [l,r) 3-way                 0.1660       0.166     6.023
+  bsearch2  [l,r] 3-way                 0.1556       0.156     6.428
+  bsearch3  leftmost                    0.2361       0.236     4.236
+  bsearch4  rightmost                   0.2282       0.228     4.382
+  bsearch5  Bottenbruch                 0.2440       0.244     4.098
+  bisect_left                           0.2249       0.225     4.446
+  bisect_right                          0.2223       0.222     4.499
+  bsearch_bsd                           0.1071       0.107     9.339
+  bsearch_gcc                           0.1541       0.154     6.490
+  bsearch_java                          0.1686       0.169     5.931
+  bsearch_cplusplus                     0.2075       0.208     4.819
+  ultimate V1  self-contained           0.3585       0.359     2.789
+  ultimate V2  compositional            0.4099       0.410     2.439
+  ultimate V3  count-based              0.3039       0.304     3.291
+
+  Fastest: bsearch_bsd  (0.107 us/search)
+  Slowest: ultimate V2  compositional  (0.410 us/search)
+  Ratio:   3.83x
+
+========================================================================
+  ALL NOT-FOUND -- Unique keys
+  Array size: 1000000  |  Searches: 1000000
+========================================================================
+  Variant                            Total (s)   us/search    Mops/s
+  --------------------------------  ----------  ----------  --------
+  bsearch1  [l,r) 3-way                 0.1090       0.109     9.170
+  bsearch2  [l,r] 3-way                 0.1004       0.100     9.964
+  bsearch3  leftmost                    0.1007       0.101     9.932
+  bsearch4  rightmost                   0.0950       0.095    10.528
+  bsearch5  Bottenbruch                 0.1022       0.102     9.786
+  bisect_left                           0.0951       0.095    10.516
+  bisect_right                          0.0926       0.093    10.796
+  bsearch_bsd                           0.0920       0.092    10.865
+  bsearch_gcc                           0.0971       0.097    10.298
+  bsearch_java                          0.1050       0.105     9.520
+  bsearch_cplusplus                     0.0803       0.080    12.453
+  ultimate V1  self-contained           0.1041       0.104     9.603
+  ultimate V2  compositional            0.1022       0.102     9.789
+  ultimate V3  count-based              0.0848       0.085    11.797
+
+  Fastest: bsearch_cplusplus  (0.080 us/search)
+  Slowest: bsearch1  [l,r) 3-way  (0.109 us/search)
+  Ratio:   1.36x
+
+========================================================================
+  MIXED 50/50 found/not-found -- Unique keys
+  Array size: 1000000  |  Searches: 1000000
+========================================================================
+  Variant                            Total (s)   us/search    Mops/s
+  --------------------------------  ----------  ----------  --------
+  bsearch1  [l,r) 3-way                 0.1008       0.101     9.918
+  bsearch2  [l,r] 3-way                 0.0935       0.093    10.696
+  bsearch3  leftmost                    0.1035       0.103     9.664
+  bsearch4  rightmost                   0.0983       0.098    10.173
+  bsearch5  Bottenbruch                 0.1084       0.108     9.223
+  bisect_left                           0.0952       0.095    10.504
+  bisect_right                          0.0897       0.090    11.144
+  bsearch_bsd                           0.0901       0.090    11.102
+  bsearch_gcc                           0.0921       0.092    10.861
+  bsearch_java                          0.0986       0.099    10.146
+  bsearch_cplusplus                     0.0866       0.087    11.550
+  ultimate V1  self-contained           0.1097       0.110     9.114
+  ultimate V2  compositional            0.1571       0.157     6.364
+  ultimate V3  count-based              0.0884       0.088    11.314
+
+  Fastest: bsearch_cplusplus  (0.087 us/search)
+  Slowest: ultimate V2  compositional  (0.157 us/search)
+  Ratio:   1.82x
+
+========================================================================
+  ULTIMATE COMPARISON -- Unique keys
+  Array size: 1000000  |  Searches: 1000000
+========================================================================
+  Variant                            Total (s)   us/search    Mops/s
+  --------------------------------  ----------  ----------  --------
+  ultimate V1  self-contained           0.2334       0.233     4.284
+  ultimate V2  compositional            0.3998       0.400     2.501
+  ultimate V3  count-based              0.2016       0.202     4.960
+
+  Fastest: ultimate V3  count-based  (0.202 us/search)
+  Slowest: ultimate V2  compositional  (0.400 us/search)
+  Ratio:   1.98x
+
+========================================================================
+  ULTIMATE COMPARISON -- With duplicates
+  Array size: 1000000  |  Searches: 1000000
+========================================================================
+  Variant                            Total (s)   us/search    Mops/s
+  --------------------------------  ----------  ----------  --------
+  ultimate V1  self-contained           0.3488       0.349     2.867
+  ultimate V2  compositional            0.4143       0.414     2.414
+  ultimate V3  count-based              0.3038       0.304     3.291
+
+  Fastest: ultimate V3  count-based  (0.304 us/search)
+  Slowest: ultimate V2  compositional  (0.414 us/search)
+  Ratio:   1.36x

@@ -1,0 +1,8 @@
+TEST: Basic Search
+  PASS
+TEST: Duplicates (Left/Right)
+  PASS
+TEST: Ultimate Search
+  PASS
+TEST: Faulty Implementations
+  Bugs detected: 4/4
