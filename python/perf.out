@@ -1,0 +1,149 @@
+========================================================================
+  BINARY SEARCH VARIANTS — PERFORMANCE BENCHMARKS
+  Array size: 1,000,000  |  Python 3.13.2
+========================================================================
+  Sanity check passed — all variants operational.
+
+
+========================================================================
+  ALL FOUND — Unique keys (n=1,000,000)
+  Array size: 1,000,000  |  Searches: 1,000,000
+========================================================================
+  Variant                            Total (s)   μs/search    Mops/s
+  --------------------------------  ----------  ----------  --------
+  bsearch1  [l,r) 3-way                 3.4968       3.497     0.286
+  bsearch2  [l,r] 3-way                 3.8562       3.856     0.259
+  bsearch3  leftmost                    3.3902       3.390     0.295
+  bsearch4  rightmost                   3.4621       3.462     0.289
+  bsearch5  Bottenbruch                 3.8655       3.865     0.259
+  bisect_left                           3.3399       3.340     0.299
+  bisect_right                          3.3381       3.338     0.300
+  bsearch_bsd                           4.3246       4.325     0.231
+  bsearch_gcc                           3.3744       3.374     0.296
+  bsearch_java                          3.6850       3.685     0.271
+  bsearch_cplusplus                     3.5430       3.543     0.282
+  ultimate V1  self-contained           3.5769       3.577     0.280
+  ultimate V2  compositional            7.2657       7.266     0.138
+  ultimate V3  count-based              3.6532       3.653     0.274
+
+  Fastest: bisect_right  (3.338 μs/search)
+  Slowest: ultimate V2  compositional  (7.266 μs/search)
+  Ratio:   2.18x
+
+========================================================================
+  ALL FOUND — With duplicates (n=1,000,000)
+  Array size: 1,000,000  |  Searches: 1,000,000
+========================================================================
+  Variant                            Total (s)   μs/search    Mops/s
+  --------------------------------  ----------  ----------  --------
+  bsearch1  [l,r) 3-way                 2.5018       2.502     0.400
+  bsearch2  [l,r] 3-way                 2.7438       2.744     0.364
+  bsearch3  leftmost                    3.3781       3.378     0.296
+  bsearch4  rightmost                   3.5291       3.529     0.283
+  bsearch5  Bottenbruch                 4.0825       4.082     0.245
+  bisect_left                           3.5432       3.543     0.282
+  bisect_right                          3.3255       3.326     0.301
+  bsearch_bsd                           3.1055       3.106     0.322
+  bsearch_gcc                           2.4132       2.413     0.414
+  bsearch_java                          2.6144       2.614     0.383
+  bsearch_cplusplus                     3.5224       3.522     0.284
+  ultimate V1  self-contained           6.3893       6.389     0.157
+  ultimate V2  compositional            7.1132       7.113     0.141
+  ultimate V3  count-based              6.2992       6.299     0.159
+
+  Fastest: bsearch_gcc  (2.413 μs/search)
+  Slowest: ultimate V2  compositional  (7.113 μs/search)
+  Ratio:   2.95x
+
+========================================================================
+  ALL NOT-FOUND — Unique keys (n=1,000,000)
+  Array size: 1,000,000  |  Searches: 1,000,000
+========================================================================
+  Variant                            Total (s)   μs/search    Mops/s
+  --------------------------------  ----------  ----------  --------
+  bsearch1  [l,r) 3-way                 3.7133       3.713     0.269
+  bsearch2  [l,r] 3-way                 4.1212       4.121     0.243
+  bsearch3  leftmost                    3.3869       3.387     0.295
+  bsearch4  rightmost                   3.3828       3.383     0.296
+  bsearch5  Bottenbruch                 3.8414       3.841     0.260
+  bisect_left                           3.3013       3.301     0.303
+  bisect_right                          3.3146       3.315     0.302
+  bsearch_bsd                           4.6502       4.650     0.215
+  bsearch_gcc                           3.6245       3.625     0.276
+  bsearch_java                          4.0325       4.032     0.248
+  bsearch_cplusplus                     3.7163       3.716     0.269
+  ultimate V1  self-contained           3.5400       3.540     0.282
+  ultimate V2  compositional            3.5444       3.544     0.282
+  ultimate V3  count-based              3.5551       3.555     0.281
+
+  Fastest: bisect_left  (3.301 μs/search)
+  Slowest: bsearch_bsd  (4.650 μs/search)
+  Ratio:   1.41x
+
+========================================================================
+  MIXED 50/50 found/not-found — Unique keys (n=1,000,000)
+  Array size: 1,000,000  |  Searches: 1,000,000
+========================================================================
+  Variant                            Total (s)   μs/search    Mops/s
+  --------------------------------  ----------  ----------  --------
+  bsearch1  [l,r) 3-way                 3.6615       3.662     0.273
+  bsearch2  [l,r] 3-way                 4.2166       4.217     0.237
+  bsearch3  leftmost                    3.4175       3.418     0.293
+  bsearch4  rightmost                   3.4069       3.407     0.294
+  bsearch5  Bottenbruch                 3.8449       3.845     0.260
+  bisect_left                           3.4628       3.463     0.289
+  bisect_right                          3.3284       3.328     0.300
+  bsearch_bsd                           4.4733       4.473     0.224
+  bsearch_gcc                           3.4470       3.447     0.290
+  bsearch_java                          3.8283       3.828     0.261
+  bsearch_cplusplus                     3.6195       3.619     0.276
+  ultimate V1  self-contained           3.5591       3.559     0.281
+  ultimate V2  compositional            5.6089       5.609     0.178
+  ultimate V3  count-based              3.6273       3.627     0.276
+
+  Fastest: bisect_right  (3.328 μs/search)
+  Slowest: ultimate V2  compositional  (5.609 μs/search)
+  Ratio:   1.69x
+
+========================================================================
+  ULTIMATE COMPARISON — Unique keys (n=1,000,000)
+  Array size: 1,000,000  |  Searches: 1,000,000
+========================================================================
+  Variant                            Total (s)   μs/search    Mops/s
+  --------------------------------  ----------  ----------  --------
+  ultimate V1  self-contained           3.8680       3.868     0.259
+  ultimate V2  compositional            7.4409       7.441     0.134
+  ultimate V3  count-based              3.8176       3.818     0.262
+
+  Fastest: ultimate V3  count-based  (3.818 μs/search)
+  Slowest: ultimate V2  compositional  (7.441 μs/search)
+  Ratio:   1.95x
+
+========================================================================
+  ULTIMATE COMPARISON — With duplicates (n=1,000,000)
+  Array size: 1,000,000  |  Searches: 1,000,000
+========================================================================
+  Variant                            Total (s)   μs/search    Mops/s
+  --------------------------------  ----------  ----------  --------
+  ultimate V1  self-contained           6.8781       6.878     0.145
+  ultimate V2  compositional            7.4052       7.405     0.135
+  ultimate V3  count-based              6.2983       6.298     0.159
+
+  Fastest: ultimate V3  count-based  (6.298 μs/search)
+  Slowest: ultimate V2  compositional  (7.405 μs/search)
+  Ratio:   1.18x
+
+========================================================================
+  NOTES
+========================================================================
+  • Python interpreter overhead dominates; algorithmic differences
+    are more visible in compiled languages (C/C++/Rust).
+  • 3-way variants (bsearch1/2) may return early on match;
+    2-way variants (bsearch3/4/5) always do full log(n) iterations.
+  • bsearch_ultimate does 1-2 binary searches per call;
+    single-index variants do exactly one.
+  • V1 (self-contained) skips Phase 2 for unique keys via O(1) peek.
+  • V2 (compositional) always runs full bisect_left + bisect_right.
+  • V3 (count-based) uses the C++ STL iteration pattern.
+========================================================================
+
