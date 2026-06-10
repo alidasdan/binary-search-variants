@@ -37,21 +37,29 @@ formulas.
 │   └── process_dafny_output.py            Builds the summary above
 ├── python/                              Python correctness + performance harness
 │   ├── binary_search_variants.py          Symlink → ../proofs/binary_search_variants.py
-│   ├── test_binary_search.py              Correctness tests (9,566 cases)
-│   ├── perf_binary_search.py              Microbenchmark driver
+│   ├── test_binary_search.py              Correctness test runner (9,566 cases)
+│   ├── perf_binary_search.py              Performance benchmark runner
+│   ├── test.out                           Output of the last test run
+│   ├── perf.out                           Output of the last performance run
+│   │                                      (N = 1,000,000 array, 1,000,000 queries)
 │   └── Makefile                           `make run-test`, `make run-perf`
 └── c/                                   C correctness + performance harness
     ├── binary_search_variants.c/.h        Library
-    ├── test_binary_search.c               Correctness tests
-    ├── perf_binary_search.c               Microbenchmark driver
+    ├── test_binary_search.c               Correctness test runner
+    ├── perf_binary_search.c               Performance benchmark runner
+    ├── test.out                           Output of the last test run
+    ├── perf.out                           Output of the last performance run
+    │                                      (N = 1,000,000 array, 1,000,000 queries;
+    │                                      reproduces paper Table 4)
     └── Makefile                           `make`, `make run-test`, `make run-perf`
 ```
 
 The `proofs/` directory holds the **canonical** sources cited in the paper.
 `python/binary_search_variants.py` is a symlink to the canonical Python file,
 so there is exactly one Python implementation to maintain. The `python/` and
-`c/` directories each carry their own correctness tests and performance
-benchmark.
+`c/` directories each carry their own correctness tests, performance
+benchmark, and the recorded `test.out` / `perf.out` from the most recent
+run so results are visible without rebuilding.
 
 ## Requirements
 
