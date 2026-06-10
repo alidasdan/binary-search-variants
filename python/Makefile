@@ -15,5 +15,4 @@ run-perf:
 	$(PYTHON) $(PERF_SCRIPT) | tee perf.out
 
 clean:
-	rm -f test.out perf.out
 	rm -rf __pycache__
