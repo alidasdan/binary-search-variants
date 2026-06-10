@@ -1,0 +1,234 @@
+Mapping source file: binary_search_variants.dfy...
+Parsing output file: binary_search_variants_dfy.out...
+
+==========================================================================================
+FUNCTION                            | STATUS     | DETAILS
+==========================================================================================
+RangeSet                            | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] entire body - verified successfully (time: 0:00:00.1616913, resource count: 8917)
+==========================================================================================
+RangeSetProperties                  | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] entire body - verified successfully (time: 0:00:00.199517, resource count: 115048)
+==========================================================================================
+SetDifferenceCardinality            | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] entire body - verified successfully (time: 0:00:00.1511319, resource count: 20301)
+==========================================================================================
+Sorted                              | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] entire body - verified successfully (time: 0:00:00.1616784, resource count: 13428)
+==========================================================================================
+bisect_left                         | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] contract consistency - verified successfully (time: 0:00:00.065885, resource count: 18138)
+  [PASS] entire body - verified successfully (time: 0:00:00.1387415, resource count: 127476)
+==========================================================================================
+bisect_right                        | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] contract consistency - verified successfully (time: 0:00:00.0619141, resource count: 18123)
+  [PASS] entire body - verified successfully (time: 0:00:00.1094321, resource count: 133025)
+==========================================================================================
+bsearch1                            | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] entire body - verified successfully (time: 0:00:00.0966352, resource count: 77925)
+  [PASS] contract consistency - verified successfully (time: 0:00:00.1240637, resource count: 14297)
+==========================================================================================
+bsearch1_faulty_v1                  | Failed              |
+------------------------------------------------------------------------------------------
+  [FAIL] contract consistency - could not be verified (time: 0:00:00.1556452, resource count: 13676)
+  [FAIL] entire body - could not be verified (time: 0:00:00.1773979, resource count: 57156)
+
+  Errors / Warnings:
+    Line 1094: [Error] index out of range
+        |
+        1094 |   ensures idx != -1 ==> A[idx] == t
+        |                          ^
+    Line 1099: [Error] decreases expression might not decrease
+        |
+        1099 |   while l <= r  // BUG: should be l < r
+        |   ^^^^^
+    Line 1101: [Error] index out of range
+        |
+        1101 |     invariant forall k :: 0 <= k < l ==> A[k] < t
+        |                                           ^
+    Line 1107: [Error] index out of range
+        |
+        1107 |     if A[m] == t {
+        |         ^
+==========================================================================================
+bsearch2                            | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] contract consistency - verified successfully (time: 0:00:00.0384194, resource count: 14297)
+  [PASS] entire body - verified successfully (time: 0:00:00.0522989, resource count: 55346)
+==========================================================================================
+bsearch2_faulty_v1                  | Failed              |
+------------------------------------------------------------------------------------------
+  [FAIL] contract consistency - could not be verified (time: 0:00:00.100707, resource count: 12471)
+  [FAIL] entire body - could not be verified (time: 0:00:00.1035022, resource count: 29156)
+
+  Errors / Warnings:
+    Line 1126: [Error] index out of range
+        |
+        1126 |   ensures idx != -1 ==> A[idx] == t
+        |                          ^
+    Line 1130: [Error] decreases expression might not decrease
+        |
+        1130 |   while l <= r
+        |   ^^^^^
+==========================================================================================
+bsearch3                            | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] contract consistency - verified successfully (time: 0:00:00.0389813, resource count: 15847)
+  [PASS] entire body - verified successfully (time: 0:00:00.0679408, resource count: 83400)
+==========================================================================================
+bsearch3_faulty_early_return        | Failed              |
+------------------------------------------------------------------------------------------
+  [FAIL] contract consistency - could not be verified (time: 0:00:00.0563065, resource count: 14059)
+  [FAIL] entire body - could not be verified (time: 0:00:00.0624982, resource count: 27012)
+
+  Errors / Warnings:
+    Line 1216: [Error] index out of range
+        |
+        1216 |   ensures idx != -1 ==> A[idx] == t
+        |                          ^
+    Line 1217: [Error] index out of range
+        |
+        1217 |   ensures idx != -1 ==> (idx == 0 || A[idx-1] < t)  // Leftmost guarantee
+        |                                       ^
+    Line 1227: [Error] a postcondition could not be proved on this return path
+        |
+        1227 |       return m;  // BUG: early return, may not be leftmost
+        |       ^^^^^^^^^
+    Line 1217: [Related location] this is the postcondition that could not be proved
+        |
+        1217 |   ensures idx != -1 ==> (idx == 0 || A[idx-1] < t)  // Leftmost guarantee
+        |                                   ^^
+==========================================================================================
+bsearch3_faulty_v1                  | Failed              |
+------------------------------------------------------------------------------------------
+  [FAIL] contract consistency - could not be verified (time: 0:00:00.0515248, resource count: 12165)
+  [FAIL] entire body - could not be verified (time: 0:00:00.0866171, resource count: 59636)
+
+  Errors / Warnings:
+    Line 1154: [Error] index out of range
+        |
+        1154 |   ensures idx != -1 ==> A[idx] == t
+        |                          ^
+    Line 1172: [Error] index out of range
+        |
+        1172 |   if A[l] == t {
+        |       ^
+==========================================================================================
+bsearch4                            | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] contract consistency - verified successfully (time: 0:00:00.0341383, resource count: 15612)
+  [PASS] entire body - verified successfully (time: 0:00:00.0647831, resource count: 70841)
+==========================================================================================
+bsearch5                            | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] contract consistency - verified successfully (time: 0:00:00.0409813, resource count: 14297)
+  [PASS] entire body - verified successfully (time: 0:00:00.1170538, resource count: 153266)
+==========================================================================================
+bsearch5_faulty_v1                  | Failed              |
+------------------------------------------------------------------------------------------
+  [FAIL] contract consistency - could not be verified (time: 0:00:00.0506453, resource count: 12471)
+  [FAIL] entire body - could not be verified (time: 0:00:00.0899101, resource count: 36291)
+
+  Errors / Warnings:
+    Line 1188: [Error] index out of range
+        |
+        1188 |   ensures idx != -1 ==> A[idx] == t
+        |                          ^
+    Line 1192: [Error] decreases expression might not decrease
+        |
+        1192 |   while l < r
+        |   ^^^^^
+    Line 1193: [Error] this invariant could not be proved to be maintained by the loop
+        Related message: loop invariant violation
+        |
+        1193 |     invariant 0 <= l <= r < A.Length
+        |                      ^^
+==========================================================================================
+bsearch_bsd                         | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] contract consistency - verified successfully (time: 0:00:00.0367423, resource count: 14297)
+  [PASS] entire body - verified successfully (time: 0:00:00.0637557, resource count: 76962)
+==========================================================================================
+bsearch_cplusplus                   | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] contract consistency - verified successfully (time: 0:00:00.0327111, resource count: 15847)
+  [PASS] entire body - verified successfully (time: 0:00:00.0902704, resource count: 66974)
+==========================================================================================
+bsearch_gcc                         | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] contract consistency - verified successfully (time: 0:00:00.0402395, resource count: 14297)
+  [PASS] entire body - verified successfully (time: 0:00:00.0673365, resource count: 74936)
+==========================================================================================
+bsearch_java                        | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] contract consistency - verified successfully (time: 0:00:00.0350112, resource count: 17815)
+  [PASS] entire body - verified successfully (time: 0:00:00.0834201, resource count: 67271)
+==========================================================================================
+bsearch_overflow_bug                | Failed              |
+------------------------------------------------------------------------------------------
+  [PASS] contract consistency - verified successfully (time: 0:00:00.0383765, resource count: 14525)
+  [FAIL] entire body - could not be verified (time: 0:00:00.0732363, resource count: 68325)
+
+  Errors / Warnings:
+    Line 1264: [Error] assertion might not hold
+        |
+        1264 |     assert l + r <= MAX_INT32;  // ERROR: assertion might not hold
+        |     ^^^^^^
+==========================================================================================
+bsearch_overflow_fixed              | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] contract consistency - verified successfully (time: 0:00:00.0404159, resource count: 14525)
+  [PASS] entire body - verified successfully (time: 0:00:00.0561118, resource count: 58639)
+==========================================================================================
+bsearch_ultimate                    | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] contract consistency - verified successfully (time: 0:00:00.0851281, resource count: 30824)
+  [PASS] entire body - verified successfully (time: 0:00:00.125757, resource count: 178032)
+==========================================================================================
+bsearch_ultimate_v2                 | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] contract consistency - verified successfully (time: 0:00:00.0647448, resource count: 30824)
+  [PASS] entire body - verified successfully (time: 0:00:00.0948499, resource count: 77263)
+==========================================================================================
+bsearch_ultimate_v3                 | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] contract consistency - verified successfully (time: 0:00:00.0521186, resource count: 30824)
+  [PASS] entire body - verified successfully (time: 0:00:00.1510895, resource count: 288964)
+==========================================================================================
+find_ceil                           | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] contract consistency - verified successfully (time: 0:00:00.040847, resource count: 15873)
+  [PASS] entire body - verified successfully (time: 0:00:00.0398087, resource count: 21768)
+==========================================================================================
+find_floor                          | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] contract consistency - verified successfully (time: 0:00:00.0433196, resource count: 15636)
+  [PASS] entire body - verified successfully (time: 0:00:00.036997, resource count: 23044)
+==========================================================================================
+find_pred_strict                    | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] contract consistency - verified successfully (time: 0:00:00.0370486, resource count: 15626)
+  [PASS] entire body - verified successfully (time: 0:00:00.0366775, resource count: 22544)
+==========================================================================================
+find_range                          | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] contract consistency - verified successfully (time: 0:00:00.0339558, resource count: 15047)
+  [PASS] entire body - verified successfully (time: 0:00:00.3770937, resource count: 533949)
+==========================================================================================
+find_rank                           | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] contract consistency - verified successfully (time: 0:00:00.0335242, resource count: 14156)
+  [PASS] entire body - verified successfully (time: 0:00:00.0346771, resource count: 14647)
+==========================================================================================
+find_succ_strict                    | Passed              |
+------------------------------------------------------------------------------------------
+  [PASS] contract consistency - verified successfully (time: 0:00:00.0336234, resource count: 15857)
+  [PASS] entire body - verified successfully (time: 0:00:00.0404326, resource count: 21096)
+==========================================================================================

@@ -1,0 +1,173 @@
+Verified 0/32 symbols. Waiting for MAX_INT32 to verify.
+Verified 1/32 symbols. Waiting for Sorted to verify.
+Verified 1/1 of Sorted: entire body - verified successfully (time: 0:00:00.1616784, resource count: 13428)
+Verified 1/1 of SetDifferenceCardinality: entire body - verified successfully (time: 0:00:00.1511319, resource count: 20301)
+Verified 1/2 of bsearch1: entire body - verified successfully (time: 0:00:00.0966352, resource count: 77925)
+Verified 1/1 of RangeSet: entire body - verified successfully (time: 0:00:00.1616913, resource count: 8917)
+Verified 2/2 of bsearch1: contract consistency - verified successfully (time: 0:00:00.1240637, resource count: 14297)
+Verified 1/1 of RangeSetProperties: entire body - verified successfully (time: 0:00:00.199517, resource count: 115048)
+Verified 2/32 symbols. Waiting for RangeSet to verify.
+Verified 3/32 symbols. Waiting for RangeSetProperties to verify.
+Verified 4/32 symbols. Waiting for SetDifferenceCardinality to verify.
+Verified 5/32 symbols. Waiting for bsearch1 to verify.
+Verified 6/32 symbols. Waiting for bsearch2 to verify.
+Verified 1/2 of bsearch2: contract consistency - verified successfully (time: 0:00:00.0384194, resource count: 14297)
+Verified 1/2 of bsearch3: contract consistency - verified successfully (time: 0:00:00.0389813, resource count: 15847)
+Verified 2/2 of bsearch2: entire body - verified successfully (time: 0:00:00.0522989, resource count: 55346)
+Verified 7/32 symbols. Waiting for bsearch3 to verify.
+Verified 1/2 of bsearch4: contract consistency - verified successfully (time: 0:00:00.0341383, resource count: 15612)
+Verified 2/2 of bsearch3: entire body - verified successfully (time: 0:00:00.0679408, resource count: 83400)
+Verified 8/32 symbols. Waiting for bsearch4 to verify.
+Verified 1/2 of bsearch5: contract consistency - verified successfully (time: 0:00:00.0409813, resource count: 14297)
+Verified 2/2 of bsearch4: entire body - verified successfully (time: 0:00:00.0647831, resource count: 70841)
+Verified 9/32 symbols. Waiting for bsearch5 to verify.
+Verified 1/2 of bisect_left: contract consistency - verified successfully (time: 0:00:00.065885, resource count: 18138)
+Verified 1/2 of bisect_right: contract consistency - verified successfully (time: 0:00:00.0619141, resource count: 18123)
+Verified 2/2 of bsearch5: entire body - verified successfully (time: 0:00:00.1170538, resource count: 153266)
+Verified 10/32 symbols. Waiting for bisect_left to verify.
+Verified 1/2 of find_rank: contract consistency - verified successfully (time: 0:00:00.0335242, resource count: 14156)
+Verified 2/2 of find_rank: entire body - verified successfully (time: 0:00:00.0346771, resource count: 14647)
+Verified 1/2 of find_pred_strict: contract consistency - verified successfully (time: 0:00:00.0370486, resource count: 15626)
+Verified 2/2 of find_pred_strict: entire body - verified successfully (time: 0:00:00.0366775, resource count: 22544)
+Verified 1/2 of find_floor: contract consistency - verified successfully (time: 0:00:00.0433196, resource count: 15636)
+Verified 2/2 of bisect_left: entire body - verified successfully (time: 0:00:00.1387415, resource count: 127476)
+Verified 11/32 symbols. Waiting for bisect_right to verify.
+Verified 2/2 of find_floor: entire body - verified successfully (time: 0:00:00.036997, resource count: 23044)
+Verified 2/2 of bisect_right: entire body - verified successfully (time: 0:00:00.1094321, resource count: 133025)
+Verified 12/32 symbols. Waiting for find_rank to verify.
+Verified 13/32 symbols. Waiting for find_pred_strict to verify.
+Verified 14/32 symbols. Waiting for find_floor to verify.
+Verified 15/32 symbols. Waiting for find_succ_strict to verify.
+Verified 1/2 of find_succ_strict: contract consistency - verified successfully (time: 0:00:00.0336234, resource count: 15857)
+Verified 2/2 of find_succ_strict: entire body - verified successfully (time: 0:00:00.0404326, resource count: 21096)
+Verified 1/2 of find_ceil: contract consistency - verified successfully (time: 0:00:00.040847, resource count: 15873)
+Verified 16/32 symbols. Waiting for find_ceil to verify.
+Verified 1/2 of find_range: contract consistency - verified successfully (time: 0:00:00.0339558, resource count: 15047)
+Verified 2/2 of find_ceil: entire body - verified successfully (time: 0:00:00.0398087, resource count: 21768)
+Verified 17/32 symbols. Waiting for find_range to verify.
+Verified 1/2 of bsearch_gcc: contract consistency - verified successfully (time: 0:00:00.0402395, resource count: 14297)
+Verified 1/2 of bsearch_bsd: contract consistency - verified successfully (time: 0:00:00.0367423, resource count: 14297)
+Verified 1/2 of bsearch_java: contract consistency - verified successfully (time: 0:00:00.0350112, resource count: 17815)
+Verified 2/2 of bsearch_gcc: entire body - verified successfully (time: 0:00:00.0673365, resource count: 74936)
+Verified 2/2 of bsearch_bsd: entire body - verified successfully (time: 0:00:00.0637557, resource count: 76962)
+Verified 1/2 of bsearch_cplusplus: contract consistency - verified successfully (time: 0:00:00.0327111, resource count: 15847)
+Verified 2/2 of bsearch_java: entire body - verified successfully (time: 0:00:00.0834201, resource count: 67271)
+Verified 2/2 of bsearch_cplusplus: entire body - verified successfully (time: 0:00:00.0902704, resource count: 66974)
+Verified 1/2 of bsearch_ultimate: contract consistency - verified successfully (time: 0:00:00.0851281, resource count: 30824)
+Verified 1/2 of bsearch_ultimate_v2: contract consistency - verified successfully (time: 0:00:00.0647448, resource count: 30824)
+Verified 2/2 of bsearch_ultimate_v2: entire body - verified successfully (time: 0:00:00.0948499, resource count: 77263)
+Verified 1/2 of bsearch_ultimate_v3: contract consistency - verified successfully (time: 0:00:00.0521186, resource count: 30824)
+Verified 2/2 of bsearch_ultimate: entire body - verified successfully (time: 0:00:00.125757, resource count: 178032)
+Verified 2/2 of bsearch_ultimate_v3: entire body - verified successfully (time: 0:00:00.1510895, resource count: 288964)
+Verified 2/2 of find_range: entire body - verified successfully (time: 0:00:00.3770937, resource count: 533949)
+Verified 18/32 symbols. Waiting for bsearch_gcc to verify.
+Verified 19/32 symbols. Waiting for bsearch_bsd to verify.
+Verified 20/32 symbols. Waiting for bsearch_java to verify.
+Verified 21/32 symbols. Waiting for bsearch_cplusplus to verify.
+Verified 22/32 symbols. Waiting for bsearch_ultimate to verify.
+Verified 23/32 symbols. Waiting for bsearch_ultimate_v2 to verify.
+Verified 24/32 symbols. Waiting for bsearch_ultimate_v3 to verify.
+Verified 25/32 symbols. Waiting for bsearch1_faulty_v1 to verify.
+Verified 1/2 of bsearch1_faulty_v1: contract consistency - could not be verified (time: 0:00:00.1556452, resource count: 13676)
+Verified 1/2 of bsearch2_faulty_v1: contract consistency - could not be verified (time: 0:00:00.100707, resource count: 12471)
+Verified 2/2 of bsearch2_faulty_v1: entire body - could not be verified (time: 0:00:00.1035022, resource count: 29156)
+Verified 1/2 of bsearch3_faulty_v1: contract consistency - could not be verified (time: 0:00:00.0515248, resource count: 12165)
+Verified 2/2 of bsearch1_faulty_v1: entire body - could not be verified (time: 0:00:00.1773979, resource count: 57156)
+Verified 1/2 of bsearch5_faulty_v1: contract consistency - could not be verified (time: 0:00:00.0506453, resource count: 12471)
+binary_search_variants.dfy(1094,25): Error: index out of range
+     |
+1094 |   ensures idx != -1 ==> A[idx] == t
+     |                          ^
+
+Verified 1/2 of bsearch3_faulty_early_return: contract consistency - could not be verified (time: 0:00:00.0563065, resource count: 14059)
+binary_search_variants.dfy(1099,2): Error: decreases expression might not decrease
+     |
+1099 |   while l <= r  // BUG: should be l < r
+     |   ^^^^^
+
+binary_search_variants.dfy(1101,42): Error: index out of range
+     |
+1101 |     invariant forall k :: 0 <= k < l ==> A[k] < t
+     |                                           ^
+
+binary_search_variants.dfy(1107,8): Error: index out of range
+     |
+1107 |     if A[m] == t {
+     |         ^
+
+Verified 26/32 symbols. Waiting for bsearch2_faulty_v1 to verify.
+binary_search_variants.dfy(1126,25): Error: index out of range
+     |
+1126 |   ensures idx != -1 ==> A[idx] == t
+     |                          ^
+
+binary_search_variants.dfy(1130,2): Error: decreases expression might not decrease
+     |
+1130 |   while l <= r
+     |   ^^^^^
+
+Verified 27/32 symbols. Waiting for bsearch3_faulty_v1 to verify.
+Verified 2/2 of bsearch3_faulty_v1: entire body - could not be verified (time: 0:00:00.0866171, resource count: 59636)
+binary_search_variants.dfy(1154,25): Error: index out of range
+     |
+1154 |   ensures idx != -1 ==> A[idx] == t
+     |                          ^
+
+binary_search_variants.dfy(1172,6): Error: index out of range
+     |
+1172 |   if A[l] == t {
+     |       ^
+
+Verified 28/32 symbols. Waiting for bsearch5_faulty_v1 to verify.
+Verified 2/2 of bsearch5_faulty_v1: entire body - could not be verified (time: 0:00:00.0899101, resource count: 36291)
+binary_search_variants.dfy(1188,25): Error: index out of range
+     |
+1188 |   ensures idx != -1 ==> A[idx] == t
+     |                          ^
+
+binary_search_variants.dfy(1192,2): Error: decreases expression might not decrease
+     |
+1192 |   while l < r
+     |   ^^^^^
+
+binary_search_variants.dfy(1193,21): Error: this invariant could not be proved to be maintained by the loop
+ Related message: loop invariant violation
+     |
+1193 |     invariant 0 <= l <= r < A.Length
+     |                      ^^
+
+Verified 29/32 symbols. Waiting for bsearch3_faulty_early_return to verify.
+Verified 1/2 of bsearch_overflow_bug: contract consistency - verified successfully (time: 0:00:00.0383765, resource count: 14525)
+Verified 2/2 of bsearch3_faulty_early_return: entire body - could not be verified (time: 0:00:00.0624982, resource count: 27012)
+binary_search_variants.dfy(1216,25): Error: index out of range
+     |
+1216 |   ensures idx != -1 ==> A[idx] == t
+     |                          ^
+
+binary_search_variants.dfy(1217,38): Error: index out of range
+     |
+1217 |   ensures idx != -1 ==> (idx == 0 || A[idx-1] < t)  // Leftmost guarantee
+     |                                       ^
+
+binary_search_variants.dfy(1227,6): Error: a postcondition could not be proved on this return path
+     |
+1227 |       return m;  // BUG: early return, may not be leftmost
+     |       ^^^^^^^^^
+
+binary_search_variants.dfy(1217,34): Related location: this is the postcondition that could not be proved
+     |
+1217 |   ensures idx != -1 ==> (idx == 0 || A[idx-1] < t)  // Leftmost guarantee
+     |                                   ^^
+
+Verified 30/32 symbols. Waiting for bsearch_overflow_bug to verify.
+Verified 1/2 of bsearch_overflow_fixed: contract consistency - verified successfully (time: 0:00:00.0404159, resource count: 14525)
+Verified 2/2 of bsearch_overflow_fixed: entire body - verified successfully (time: 0:00:00.0561118, resource count: 58639)
+Verified 2/2 of bsearch_overflow_bug: entire body - could not be verified (time: 0:00:00.0732363, resource count: 68325)
+binary_search_variants.dfy(1264,4): Error: assertion might not hold
+     |
+1264 |     assert l + r <= MAX_INT32;  // ERROR: assertion might not hold
+     |     ^^^^^^
+
+Verified 31/32 symbols. Waiting for bsearch_overflow_fixed to verify.
+
+Dafny program verifier finished with 47 verified, 15 errors

@@ -1,0 +1,184 @@
+
+============================================================
+ BINARY SEARCH VARIANTS - TEST SUITE
+============================================================
+
+============================================================
+TEST: Basic Search (All Variants)
+============================================================
+  All 72 tests passed.
+
+Failures: 0/72
+============================================================
+TEST: Leftmost Match
+============================================================
+  All 10 tests passed.
+
+Failures: 0/10
+============================================================
+TEST: Rightmost Match
+============================================================
+  All 10 tests passed.
+
+Failures: 0/10
+============================================================
+TEST: Any Match
+============================================================
+  All 12 tests passed.
+
+Failures: 0/12
+============================================================
+TEST: Edge Cases (All Same Elements)
+============================================================
+============================================================
+TEST: All Same - Leftmost
+============================================================
+  All 2 tests passed.
+
+Failures: 0/2
+============================================================
+TEST: All Same - Rightmost
+============================================================
+  All 2 tests passed.
+
+Failures: 0/2
+============================================================
+TEST: find_rank
+============================================================
+  All 6 tests passed.
+
+Failures: 0/6
+============================================================
+TEST: find_pred_strict
+============================================================
+  All 6 tests passed.
+
+Failures: 0/6
+============================================================
+TEST: find_succ_strict
+============================================================
+  All 6 tests passed.
+
+Failures: 0/6
+============================================================
+TEST: find_floor
+============================================================
+  All 6 tests passed.
+
+Failures: 0/6
+============================================================
+TEST: find_ceil
+============================================================
+  All 6 tests passed.
+
+Failures: 0/6
+============================================================
+TEST: find_range
+============================================================
+  All 7 tests passed.
+
+Failures: 0/7
+============================================================
+TEST: bisect_left
+============================================================
+  All 6 tests passed.
+
+Failures: 0/6
+============================================================
+TEST: bisect_right
+============================================================
+  All 6 tests passed.
+
+Failures: 0/6
+============================================================
+TEST: Leftmost/Rightmost Consistency
+============================================================
+
+Consistency tests: 50/50 passed, 0 failed
+
+============================================================
+TEST: Random Stress Test (100 runs)
+============================================================
+  All 800 random stress tests passed.
+
+Failures: 0/800
+============================================================
+TEST: Java binarySearch (insertion point semantics)
+============================================================
+  All 95 tests passed.
+
+Failures: 0/95
+============================================================
+TEST: bsearch_ultimate (all 3 versions)
+============================================================
+  All 8455 tests passed.
+
+Failures: 0/8455
+============================================================
+TEST: Faulty Implementations - Bug Detection
+============================================================
+
+--- bsearch1_faulty_v1: Wrong loop condition ---
+Bug: Uses 'l <= r' with exclusive r, may access out-of-bounds
+  [DETECTED] Searching for 10: Out of bounds access detected
+
+--- bsearch2_faulty_v1: Wrong right-bound update ---
+Bug: Uses 'r = m' with inclusive bounds, causes infinite loop
+  [DETECTED] Searching for 2: Infinite loop detected
+
+--- bsearch2_faulty_v2: Wrong initialization ---
+Bug: Uses 'r = n' with 'l <= r' loop, accesses out of bounds
+  [DETECTED] Searching for 10: Out of bounds access detected
+
+--- bsearch3_faulty_v1: Missing bounds check ---
+Bug: Accesses A[l] without checking l < len(A)
+  [DETECTED] Searching for 10: IndexError raised - list index out of range
+  [DETECTED] Empty array: IndexError raised - list index out of range
+
+--- bsearch3_faulty_v2: Wrong comparison direction ---
+Bug: Uses '<=' instead of '<', fails to find leftmost
+  [DETECTED] Searching for leftmost 2: got 3, expected 1
+
+--- bsearch4_faulty_v1: Missing bounds check ---
+Bug: Accesses A[r-1] without checking r > 0, wraps to A[-1] in Python
+  [INFO] Python's negative indexing masks this bug in many cases
+  [INFO] In C/Java, this would be undefined behavior / crash
+  [DETECTED] Bug exists: A[r-1] with r=0 accesses A[-1] (last element)
+
+--- bsearch5_faulty_v1: Floor instead of ceiling midpoint ---
+Bug: Uses floor midpoint with 'l = m' update, causes infinite loop
+  [DETECTED] Searching for 4: Infinite loop detected
+  [DETECTED] Array [1,2], searching for 2: Infinite loop detected
+
+============================================================
+Bug Detection Summary:
+============================================================
+  ✓ DETECTED: bsearch1_faulty_v1 OOB
+  ✓ DETECTED: bsearch2_faulty_v1 infinite loop
+  ✓ DETECTED: bsearch2_faulty_v2 OOB
+  ✓ DETECTED: bsearch3_faulty_v1 IndexError
+  ✓ DETECTED: bsearch3_faulty_v1 empty
+  ✓ DETECTED: bsearch3_faulty_v2 wrong result
+  ✓ DETECTED: bsearch4_faulty_v1 wraparound bug
+  ✓ DETECTED: bsearch5_faulty_v1 infinite loop
+  ✓ DETECTED: bsearch5_faulty_v1 infinite loop 2
+
+Total: 9/9 bugs detected
+
+============================================================
+ FINAL SUMMARY
+============================================================
+  ✓ PASS: Basic Search (72 tests)
+  ✓ PASS: Duplicates (32 tests)
+  ✓ PASS: Edge Cases (4 tests)
+  ✓ PASS: Derived Functions (37 tests)
+  ✓ PASS: Bisect Functions (12 tests)
+  ✓ PASS: Leftmost/Rightmost Consistency (50 tests)
+  ✓ PASS: Random Stress Test (800 tests)
+  ✓ PASS: Java binarySearch (95 tests)
+  ✓ PASS: Ultimate bsearch (8455 tests)
+  ✓ PASS: Faulty Bug Detection (9 tests)
+============================================================
+ ALL 9566 TESTS PASSED!
+============================================================
+
