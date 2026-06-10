@@ -216,3 +216,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# C build artifacts
+*.o
+*.x
+
+# Locally generated test/perf logs (canonical reference outputs
+# perf_1M_C.out, binary_search_variants_*.out under proofs/ are tracked)
+c/test.out
+c/perf.out
+python/test.out
+python/perf.out
+
+# Editor / OS noise
+.DS_Store
+*.swp
+*~
