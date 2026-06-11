@@ -218,7 +218,8 @@ def bsearch5(A: List[int], t: int) -> int:
         - All A[r+1..n-1] are > t
     
     Critical Detail - Ceiling Midpoint:
-        Uses m = l + ceil((r - l + 1) / 2) instead of floor.
+        Uses m = l + ceil((r - l) / 2) instead of floor, computed in
+        integer arithmetic as l + (r - l + 1) // 2.
         Why? With floor, when r - l = 1 and l = m update:
             m = l + floor(1/2) = l, causing infinite loop.
         With ceiling: m = l + 1, ensuring progress.
@@ -302,8 +303,10 @@ def find_ceil(A: List[int], t: int) -> int:
 def find_range(A: List[int], a: int, b: int) -> int:
     """
     Count the number of elements in [a, b] (inclusive).
+    Returns 0 for the degenerate case a > b (empty interval), where the
+    raw difference bisect_right(b) - bisect_left(a) could be negative.
     """
-    return bisect_right(A, b) - bisect_left(A, a)
+    return max(0, bisect_right(A, b) - bisect_left(A, a))
 
 
 # =============================================================================
@@ -417,7 +420,7 @@ def bisect_right(A: List[int], t: int, l: int = 0, r: Optional[int] = None) -> i
 # =============================================================================
 # C STANDARD LIBRARY STYLE IMPLEMENTATIONS
 # =============================================================================
-# These implementations mirror the BSD (Apple) and GCC binary search styles.
+# These implementations mirror the BSD (Apple) and glibc binary search styles.
 # Both are 3-way comparison variants that find ANY match (not leftmost/rightmost).
 # =============================================================================
 
@@ -461,44 +464,33 @@ def bisect_right(A: List[int], t: int, l: int = 0, r: Optional[int] = None) -> i
 # 	return (NULL);
 # }
 
-# Original from https://github.com/gcc-mirror/gcc/blob/master/libiberty/bsearch.c
+# Original from https://github.com/bminor/glibc/blob/master/bits/stdlib-bsearch.h
+# (the GNU C Library's bsearch; simplified, compiler-pragma noise omitted.
+# Note: GCC's own libiberty bsearch.c is the BSD limit-based variant above.)
 #
-# /*
-#  * Perform a binary search.
-#  *
-#  * The code below is a bit sneaky.  After a comparison fails, we
-#  * divide the work in half by moving either left or right. If lim
-#  * is odd, moving left simply involves halving lim: e.g., when lim
-#  * is 5 we look at item 2, so we change lim to 2 so that we will
-#  * look at items 0 & 1.  If lim is even, the same applies.  If lim
-#  * is odd, moving right again involes halving lim, this time moving
-#  * the base up one item past p: e.g., when lim is 5 we change base
-#  * to item 3 and make lim 2 so that we will look at items 3 and 4.
-#  * If lim is even, however, we have to shrink it by one before
-#  * halving: e.g., when lim is 4, we still looked at item 2, so we
-#  * have to make lim 3, then halve, obtaining 1, so that we will only
-#  * look at item 3.
-#  */
-# void *
-# bsearch (const void *key, const void *base0,
-#          size_t nmemb, size_t size,
-#          int (*compar)(const void *, const void *))
+# __extern_inline void *
+# bsearch (const void *__key, const void *__base, size_t __nmemb,
+#          size_t __size, __compar_fn_t __compar)
 # {
-# 	const char *base = (const char *) base0;
-# 	int lim, cmp;
-# 	const void *p;
+#   size_t __l, __u, __idx;
+#   const void *__p;
+#   int __comparison;
 #
-# 	for (lim = nmemb; lim != 0; lim >>= 1) {
-# 		p = base + (lim >> 1) * size;
-# 		cmp = (*compar)(key, p);
-# 		if (cmp == 0)
-# 			return (void *)p;
-# 		if (cmp > 0) {	/* key > p: move right */
-# 			base = (const char *)p + size;
-# 			lim--;
-# 		} /* else move left */
-# 	}
-# 	return (NULL);
+#   __l = 0;
+#   __u = __nmemb;
+#   while (__l < __u)
+#     {
+#       __idx = (__l + __u) / 2;
+#       __p = (const void *) (((const char *) __base) + (__idx * __size));
+#       __comparison = (*__compar) (__key, __p);
+#       if (__comparison < 0)
+#         __u = __idx;
+#       else if (__comparison > 0)
+#         __l = __idx + 1;
+#       else
+#         return (void *) __p;
+#     }
+#   return NULL;
 # }
 
 
@@ -538,7 +530,8 @@ def bsearch_bsd(A: List[int], t: int) -> int:
 
 def bsearch_gcc(A: List[int], t: int) -> int:
     """
-    GCC-style binary search with [l, r) bounds.
+    glibc-style binary search with [l, r) bounds.
+    (Identifier retains the historical name bsearch_gcc.)
     
     This mirrors GCC's bsearch() implementation which uses the standard
     half-open interval convention. Essentially identical to bsearch1.

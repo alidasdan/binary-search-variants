@@ -1,8 +1,100 @@
-TEST: Basic Search
-  PASS
-TEST: Duplicates (Left/Right)
-  PASS
-TEST: Ultimate Search
-  PASS
-TEST: Faulty Implementations
-  Bugs detected: 4/4
+
+============================================================
+ BINARY SEARCH VARIANTS - TEST SUITE (C)
+============================================================
+
+============================================================
+TEST: Basic Search (All Variants)
+============================================================
+  All 72 tests passed.
+
+Failures: 0/72
+
+============================================================
+TEST: Duplicates (Leftmost/Rightmost/Any)
+============================================================
+  All 32 tests passed.
+
+Failures: 0/32
+
+============================================================
+TEST: Edge Cases (All Same Elements)
+============================================================
+  All 4 tests passed.
+
+Failures: 0/4
+
+============================================================
+TEST: Derived Functions
+============================================================
+  All 37 tests passed.
+
+Failures: 0/37
+
+============================================================
+TEST: Bisect Functions
+============================================================
+  All 12 tests passed.
+
+Failures: 0/12
+
+============================================================
+TEST: Leftmost/Rightmost Consistency
+============================================================
+
+Consistency tests: 50/50 passed, 0 failed
+
+============================================================
+TEST: Random Stress Test (100 runs)
+============================================================
+  All 800 random stress tests passed.
+
+Failures: 0/800
+
+============================================================
+TEST: Java binarySearch (insertion point semantics)
+============================================================
+  All 95 tests passed.
+
+Failures: 0/95
+
+============================================================
+TEST: bsearch_ultimate (all 3 versions)
+============================================================
+  All 8455 tests passed.
+
+Failures: 0/8455
+
+============================================================
+TEST: Faulty Implementations - Bug Detection
+============================================================
+  [DETECTED]: bsearch1_faulty_v1 OOB
+  [DETECTED]: bsearch2_faulty_v1 infinite loop
+  [DETECTED]: bsearch2_faulty_v2 OOB
+  [DETECTED]: bsearch3_faulty_v1 OOB
+  [DETECTED]: bsearch3_faulty_v1 empty
+  [DETECTED]: bsearch3_faulty_v2 wrong result
+  [DETECTED]: bsearch4_faulty_v1 invalid A[-1]
+  [DETECTED]: bsearch5_faulty_v1 infinite loop
+  [DETECTED]: bsearch5_faulty_v1 infinite loop 2
+
+Total: 9/9 bugs detected
+
+
+============================================================
+ FINAL SUMMARY
+============================================================
+  ✓ PASS: Basic Search (72 tests)
+  ✓ PASS: Duplicates (32 tests)
+  ✓ PASS: Edge Cases (4 tests)
+  ✓ PASS: Derived Functions (37 tests)
+  ✓ PASS: Bisect Functions (12 tests)
+  ✓ PASS: Leftmost/Rightmost Consistency (50 tests)
+  ✓ PASS: Random Stress Test (800 tests)
+  ✓ PASS: Java binarySearch (95 tests)
+  ✓ PASS: Ultimate bsearch (8455 tests)
+  ✓ PASS: Faulty Bug Detection (9 tests)
+============================================================
+ ALL 9566 TESTS PASSED!
+============================================================
+

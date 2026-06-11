@@ -123,7 +123,10 @@ int find_ceil(const int *A, int n, int t) {
 }
 
 int find_range(const int *A, int n, int a, int b) {
-    return bisect_right(A, n, b) - bisect_left(A, n, a);
+    // Clamp to 0 for the degenerate case a > b (empty interval), where the
+    // raw difference bisect_right(b) - bisect_left(a) could be negative.
+    int d = bisect_right(A, n, b) - bisect_left(A, n, a);
+    return (d > 0) ? d : 0;
 }
 
 // =============================================================================
@@ -145,6 +148,10 @@ int bsearch_bsd(const int *A, int n, int t) {
     return -1;
 }
 
+// Mirrors the GNU C Library's bsearch (bits/stdlib-bsearch.h): half-open
+// [l, r) interval with 3-way comparison. Note: GCC's own libiberty bsearch.c
+// is the BSD-derived limit-based variant (see bsearch_bsd above); the
+// identifier bsearch_gcc is kept for consistency with the paper.
 int bsearch_gcc(const int *A, int n, int t) {
     int l = 0;
     int r = n;

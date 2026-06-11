@@ -853,7 +853,7 @@ def bsearch5_faulty_v1(A: List[int], t: int) -> int:
     """
     BUG: Using floor instead of ceiling for midpoint.
     
-    Bottenbruch's algorithm requires ceiling: m = l + ceil((r-l+1)/2).
+    Bottenbruch's algorithm requires ceiling: m = l + ceil((r-l)/2), computed as l + (r-l+1)//2.
     Using floor causes infinite loop when r == l + 1:
         m = l + (1)//2 = l
         If A[m] <= t: l = m = l (no progress!)

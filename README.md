@@ -9,7 +9,7 @@ by Ali Dasdan.
 Binary search is deceptively simple in concept yet notoriously difficult to
 implement correctly. This paper presents a unified treatment of binary search:
 five core variants, six derived query functions, and four standard library
-implementations (BSD, GCC, Java, C++ STL), each with consistent notation, loop
+implementations (BSD, glibc, Java, C++ STL), each with consistent notation, loop
 invariants, and analysis. We introduce `bsearch_ultimate`, a combined search
 that subsumes all variants in a single call. Every algorithm is provided as
 synchronized Python code, Dafny formal proof, and pseudocode. All
@@ -45,7 +45,8 @@ formulas.
 │   └── Makefile                           `make run-test`, `make run-perf`
 └── c/                                   C correctness + performance harness
     ├── binary_search_variants.c/.h        Library
-    ├── test_binary_search.c               Correctness test runner
+    ├── test_binary_search.c               Correctness test runner (9,566 cases,
+    │                                          mirrors the Python suite)
     ├── perf_binary_search.c               Performance benchmark runner
     ├── test.out                           Output of the last test run
     ├── perf.out                           Output of the last performance run

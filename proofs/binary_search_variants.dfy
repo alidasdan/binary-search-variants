@@ -11,7 +11,7 @@
 //   - All 5 main search variants (bsearch1-5) are formally verified
 //   - All derived query functions (find_rank, find_pred/succ, find_floor/ceil, find_range)
 //   - Both bisect functions (bisect_left, bisect_right) with cardinality proofs
-//   - Standard library implementations: C (BSD, GCC), Java, C++
+//   - Standard library implementations: C (BSD, glibc), Java, C++
 //   - Combined search (bsearch_ultimate) in 3 versions: self-contained,
 //     compositional, and count-based — all sharing identical postconditions
 //   - 6 faulty implementations that Dafny correctly rejects
@@ -343,7 +343,8 @@ method bsearch4(A: array<int>, t: int) returns (idx: int)
 // Always returns the RIGHTMOST match when duplicates exist.
 //
 // CRITICAL: Uses CEILING midpoint to avoid infinite loop.
-//   m = l + ceil((r - l + 1) / 2) = l + (r - l + 1) / 2
+//   m = l + ceil((r - l) / 2), computed in integer arithmetic as
+//   l + (r - l + 1) / 2 (Dafny's / on non-negative ints is floor division)
 //
 // Why ceiling is necessary:
 //   With floor, when r - l = 1 and we set l = m:
@@ -691,9 +692,12 @@ method find_range(A: array<int>, a: int, b: int) returns (count: int)
 // =============================================================================
 
 // -----------------------------------------------------------------------------
-// GCC-style bsearch with [l, r) bounds
+// glibc-style bsearch with [l, r) bounds
 // -----------------------------------------------------------------------------
-// Mirrors GCC's bsearch() implementation using standard half-open interval.
+// Mirrors the GNU C Library's bsearch() (bits/stdlib-bsearch.h), which uses
+// the standard half-open interval. (GCC's own libiberty bsearch.c is the
+// BSD-derived limit-based variant; identifier bsearch_gcc kept for
+// consistency with the paper and Python code.)
 // C library variable mapping: key -> t, base -> A, nmemb -> n, l -> l, u -> r
 // Essentially identical to bsearch1.
 //
