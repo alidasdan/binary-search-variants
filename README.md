@@ -2,7 +2,7 @@
 
 Companion code for the paper
 **"Binary Search Variants: A Comprehensive Analysis — Invariants, Boundary Conventions, and Implementation Pitfalls"**
-by Ali Dasdan.
+by Ali Dasdan, [arXiv:2606.12970](https://arxiv.org/abs/2606.12970).
 
 ## Abstract
 
@@ -146,12 +146,15 @@ predicates and lemmas (`Sorted`, `RangeSet`, `RangeSetProperties`,
 
 ```bibtex
 @misc{dasdan2026bsearch,
-  author       = {Ali Dasdan},
-  title        = {Binary Search Variants: A Comprehensive Analysis ---
-                  Invariants, Boundary Conventions, and Implementation Pitfalls},
-  year         = {2026},
-  howpublished = {\url{https://github.com/alidasdan/binary-search-variants}},
-  note         = {Companion code and Dafny proofs}
+  author        = {Ali Dasdan},
+  title         = {Binary Search Variants: A Comprehensive Analysis ---
+                   Invariants, Boundary Conventions, and Implementation Pitfalls},
+  year          = {2026},
+  eprint        = {2606.12970},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.DS},
+  note          = {Companion code and Dafny proofs at
+                   \url{https://github.com/alidasdan/binary-search-variants}}
 }
 ```
 
